@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Doctor or Patient Selection</title>
+    <style>
+        html, body {
+            height: 100%;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .selection-container {
+            text-align: center;
+        }
+        button {
+            padding: 10px 20px;
+            margin: 10px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <div class="selection-container">
+        <h1>Are you a Doctor or a Patient?</h1>
+        <button onclick="redirectToRegistration('doctor')">Doctor</button>
+        <button onclick="redirectToRegistration('patient')">Patient</button>
+    </div>
+
+    <script>
+        function redirectToRegistration(userType) {
+            if (userType === 'doctor') {
+                window.location.href = '/doctor_register'; // Redirect to doctor registration page
+            } else if (userType === 'patient') {
+                window.location.href = '/patient_register'; // Redirect to patient registration page
+            }
+        }
+    </script>
+</body>
+</html>

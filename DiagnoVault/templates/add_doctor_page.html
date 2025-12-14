@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Add Doctor</title>
+    <style>
+        /* Your CSS styles go here */
+        /* For example, basic styling for input fields */
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f6f8fa;
+            margin: 0;
+            padding: 0;
+        }
+        .container {
+            width: 50%;
+            margin: 0 auto;
+            padding: 20px;
+            box-sizing: border-box;
+            background-color: #fff;
+            border-radius: 5px;
+            box-shadow: 0px 0px 10px 0px rgba(0,0,0,0.2);
+            margin-top: 50px;
+        }
+        .input-group {
+            margin-bottom: 20px;
+        }
+        .input-group label {
+            display: block;
+            margin-bottom: 5px;
+            color: #333;
+        }
+        .input-group input[type="text"] {
+            width: calc(100% - 10px);
+            padding: 8px;
+            border-radius: 3px;
+            border: 1px solid #ccc;
+        }
+        .input-group input[type="submit"] {
+            padding: 10px 20px;
+            border: none;
+            background-color: #007bff;
+            color: #fff;
+            border-radius: 3px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+        .input-group input[type="submit"]:hover {
+            background-color: #0056b3;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>Add Doctor</h2>
+        <form id="addDoctorForm" action="/add_doctor" method="POST">
+            <div class="input-group">
+                <label for="doctor_name">Doctor's Name:</label>
+                <input type="text" id="doctor_name" name="doctor_name" required>
+            </div>
+            <div class="input-group">
+                <label for="imr_number">IMR Number:</label>
+                <input type="text" id="imr_number" name="imr_number" required>
+            </div>
+            <div class="input-group">
+                <input type="submit" value="Add Doctor">
+            </div>
+
+        </form>
+    </div>
+</body>
+</html>

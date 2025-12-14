@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Login Page</title>
+    <style>
+
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f2f2f2;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+        .login-container {
+            background-color: #ffffff;
+            padding: 20px;
+            border-radius: 5px;
+            box-shadow: 0px 0px 10px 0px rgba(0,0,0,0.2);
+        }
+        h1 {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        label {
+            display: block;
+            margin-bottom: 10px;
+        }
+        input[type="text"],
+        input[type="password"],
+        input[type="submit"] {
+            width: 100%;
+            padding: 8px;
+            margin-bottom: 15px;
+            border-radius: 3px;
+            border: 1px solid #ccc;
+            box-sizing: border-box;
+        }
+        input[type="submit"] {
+            background-color: #4CAF50;
+            color: white;
+            cursor: pointer;
+        }
+        input[type="submit"]:hover {
+            background-color: #45a049;
+        }
+    </style>
+</head>
+<body>
+<!--<div id="background"><img src="images/bg.jpg"></div>-->
+    <div class="login-container">
+        <h1>Login</h1>
+        <form action="/login_submit" method="POST">
+            <br><br>
+            <label>
+            <input type="radio" name="userType" value="doctor"> Doctor
+            </label>
+            <label>
+            <input type="radio" name="userType" value="patient"> Patient
+            </label>
+            <br><br>
+            <label for="username">Username:</label>
+            <input type="text" id="username" name="username">
+            <br>
+            <label for="password">Password:</label>
+            <br>
+            <input type="password" id="password" name="password">
+
+            <input type="submit" value="Login">
+
+        </form>
+        <p>Don't have an account? <a href="/select_user_type">Register</a></p>
+    </div>
+</body>
+</html>

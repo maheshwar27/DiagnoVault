@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Main Page</title>
+    <style>
+        html,body {
+                height: 100%;
+                width: 100%
+                margin: none;
+                padding: none;
+            }
+
+            #background {
+                width: 100%;
+                height: 100%;
+                position: fixed;
+                left: 0px;
+                top: 0px;
+                z-index: -99999;
+                -webkit-user-select: none;
+                -khtml-user-select: none;
+                -moz-user-select: none;
+                -o-user-select: none;
+                user-select: none;
+            }
+
+            #background img {
+                width: 100%;
+                height: 100%;
+            }
+
+            #main{ z-index:10;}
+        /* Reset default margin and padding for body */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f6f8fa; /* Light background color */
+        }
+
+        /* Header styles */
+        .header {
+            background-color: #333;
+            color: #fff;
+            text-align: center;
+            padding: 15px 0;
+            margin-bottom: 20px;
+        }
+
+        /* Main container styles */
+/* below is removed
+
+.container {
+            width: 80%;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            background-image: linear-gradient(to bottom, #ffffff, #f0f0f0); /* Background gradient */
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0px 0px 20px 0px rgba(0,0,0,0.1);
+        }
+
+        */
+
+        h1 {
+            text-align: center;
+            margin-bottom: 20px;
+            color: #333;
+        }
+
+        /* Box container styles */
+        .single-box-container {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        /* Individual box styles */
+        .single-box {
+            background-color: #fff;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0px 0px 20px 0px rgba(0,0,0,0.1);
+            width: calc(45% - 20px); /* Adjust width here */
+            max-width: 500px;
+        }
+
+        .single-box label {
+            display: block;
+            margin-bottom: 10px;
+            color: #333;
+        }
+
+        .single-box input[type="file"],
+        .single-box input[type="button"] {
+            width: calc(100% - 24px);
+            padding: 12px;
+            margin-bottom: 15px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+            box-sizing: border-box;
+        }
+
+        .single-box input[type="button"] {
+            background-color: #4CAF50;
+            color: white;
+            cursor: pointer;
+        }
+
+        .single-box input[type="button"]:hover {
+            background-color: #45a049;
+        }
+
+        /* Background designs */
+        .upload-date-box {
+            background-color: #c7eafd;
+            padding: 30px;
+        }
+
+        .result-box {
+            background-color: #ffe0b3;
+            padding: 30px;
+        }
+
+        /* Styles for buttons and links */
+        input[type="submit"],
+        input[type="button"] {
+            padding: 10px 20px;
+            border: none;
+            background-color: #007bff;
+            color: #fff;
+            border-radius: 3px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        input[type="submit"]:hover,
+        input[type="button"]:hover {
+            background-color: #0056b3;
+        }
+
+        a.result-link {
+            text-decoration: none;
+            color: #007bff;
+        }
+
+        a.result-link:hover {
+            text-decoration: underline;
+            color: #0056b3;
+        }
+    </style>
+</head>
+<body>
+
+        <div class="container">
+        <h1>Upload PDF and Set Date</h1>
+        <div class="single-box-container">
+            <div class="single-box upload-date-box">
+                <form id="pdfDateForm" enctype="multipart/form-data" onsubmit="refreshPage(),handleDateSubmit(),handleUpload()">
+                    <label for="pdf_upload">Upload PDF Reports:</label>
+                    <input type="file" id="pdf_upload" accept=".pdf" required>
+                    <label for="report_date">Enter Report Date:</label>
+                    <input type="date" id="report_date" required>
+                    <input type="submit" value="Upload PDF and Submit Date">
+                </form>
+            </div>
+            <div class="single-box result-box">
+                <label for="go_to_results">Go to Results:</label>
+                <a href="/results_page" class="result-link">
+                    <input type="button" value="View Results">
+                </a>
+            </div>
+        </div>
+    </div>
+
+<script>
+        function refreshPage() {
+            setTimeout(function () {
+                window.location.reload(true); // Reloads the page after 3 seconds (adjust as needed)
+            }, 30); // 3000 milliseconds = 3 seconds
+        }
+    </script>
+
+    <script>
+    function handleUpload() {
+    const input = document.getElementById('pdf_upload');
+    const file = input.files[0];
+
+    if (file && file.type === 'application/pdf') {
+        const formData = new FormData();
+        formData.append('pdf_upload', file);
+
+        fetch('/submit_pdf', {
+            method: 'POST',
+            body: formData
+        })
+        .then(response => {
+            if (response.ok) {
+                return response.text();
+            }
+            throw new Error('Network response was not ok.');
+        })
+        .then(result => {
+            console.log('Upload successful:', result);
+            // Handle the response here (e.g., display success message or perform additional actions)
+        })
+        .catch(error => console.error('Error:', error));
+    } else {
+        alert('Please select a PDF file.');
+    }
+}
+</script>
+<!--<div id="background"><img src="../images/bg.jpg"></div>-->
+<script>
+    function handleDateSubmit() {
+            var selectedDate = new Date(document.getElementById("report_date").value);
+            var currentDate = new Date();
+
+            if (selectedDate > currentDate) {
+                alert("Please select a date in the past or today.");
+                return false; // Prevent form submission
+            }
+
+            // Fetch POST request to send date to Flask backend
+            fetch('/submit_date', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({ date: selectedDate.toISOString() }) // Convert date to string
+            })
+            .then(response => {
+                if (!response.ok) {
+                    throw new Error('Network response was not ok');
+                }
+                return response.json();
+            })
+            .then(data => {
+                console.log('Date submitted successfully:', data);
+                // Handle success response
+            })
+            .catch(error => {
+                console.error('There was an error:', error);
+                // Handle error
+            });
+
+            return true; // Allow form submission
+        }
+</script>
+
+
+</body>
+</html>
